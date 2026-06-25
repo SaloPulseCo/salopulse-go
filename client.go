@@ -9,55 +9,27 @@ import (
 	"time"
 )
 
-// Config configures the SDK. Mirrors Salopulse::Configuration. Only DSN is
-// required; everything else has sensible defaults.
 type Config struct {
-	// DSN is the connection string. If empty, the SALOPULSE_DSN env var is used.
-	DSN string
-	// Release identifies the deployed version. When set, a deploy event is
-	// announced on Init.
-	Release string
-	// Service is the service name reported in the envelope.
-	Service string
-	// Environment is the deployment environment (e.g. "production").
-	Environment string
-	// SampleRate in [0,1] controls event sampling. Zero value is treated as 1.0
-	// unless SampleRateSet is true.
-	SampleRate float64
-	// SampleRateSet must be true to honor a SampleRate of 0 (drop everything).
-	// When false, a zero SampleRate means "use default 1.0".
+	DSN           string
+	Release       string
+	Service       string
+	Environment   string
+	SampleRate    float64
 	SampleRateSet bool
-	// Enabled toggles the SDK. The zero value (false) is treated as enabled
-	// unless EnabledSet is true and Enabled is false.
-	Enabled bool
-	// EnabledSet must be true to honor Enabled=false. When false, the SDK is
-	// enabled by default.
-	EnabledSet bool
-	// BeforeSend, if set, can mutate or drop (return nil) each event before it
-	// is buffered.
-	BeforeSend func(*Event) *Event
-	// Logger receives SDK warnings/errors. Defaults to a stderr logger.
-	Logger Logger
+	Enabled       bool
+	EnabledSet    bool
+	BeforeSend    func(*Event) *Event
+	Logger        Logger
 
-	// FlushInterval is the background flush period (default 5s).
-	FlushInterval time.Duration
-	// FlushBatchSize is the max events per flush batch (default 100).
+	FlushInterval  time.Duration
 	FlushBatchSize int
-	// MaxBufferSize bounds the in-memory buffer (default 10000).
-	MaxBufferSize int
-	// N1Threshold is the repeat count at which a fingerprint is flagged as N+1
-	// (default 10).
-	N1Threshold int
-	// AppRoot is the application root used to mark in-app stack frames.
-	AppRoot string
+	MaxBufferSize  int
+	N1Threshold    int
+	AppRoot        string
 
-	// ReleaseMetadata carries optional sha/deployed_by/previous_release and any
-	// extra keys for the deploy event.
 	ReleaseMetadata map[string]string
 }
 
-// Client is the SDK runtime. Use the package-level functions (Init, Capture*,
-// etc.) for the standard singleton; Client is exported for advanced/testing use.
 type Client struct {
 	mu          sync.Mutex
 	cfg         Config
@@ -72,15 +44,11 @@ type Client struct {
 	n1Threshold int
 }
 
-// defaultClient is the package-level singleton driven by the top-level API.
 var (
 	defaultClient   = &Client{}
 	defaultClientMu sync.Mutex
 )
 
-// Init configures and starts the package-level SDK client. It is safe to call
-// without Init being successful: every public function is a graceful no-op when
-// the SDK is disabled or the DSN is invalid. Init never panics into the host.
 func Init(cfg Config) error {
 	defaultClientMu.Lock()
 	c := defaultClient
@@ -88,11 +56,9 @@ func Init(cfg Config) error {
 	return c.Init(cfg)
 }
 
-// Init configures and starts this client.
 func (c *Client) Init(cfg Config) (err error) {
 	defer func() {
 		if r := recover(); r != nil {
-			// Never raise into the host app.
 			err = nil
 		}
 	}()
@@ -105,18 +71,15 @@ func (c *Client) Init(cfg Config) (err error) {
 	}
 	c.logger = cfg.Logger
 
-	// Resolve DSN from env if not provided.
 	if strings.TrimSpace(cfg.DSN) == "" {
 		cfg.DSN = os.Getenv("SALOPULSE_DSN")
 	}
 
-	// Enabled: default true unless explicitly disabled.
 	enabled := true
 	if cfg.EnabledSet {
 		enabled = cfg.Enabled
 	}
 
-	// SampleRate: default 1.0 unless explicitly set.
 	sampleRate := 1.0
 	if cfg.SampleRateSet {
 		sampleRate = cfg.SampleRate
@@ -133,15 +96,12 @@ func (c *Client) Init(cfg Config) (err error) {
 	c.n1Threshold = n1
 
 	if !enabled {
-		// Graceful no-op; not an error.
 		c.initialized = true
 		return nil
 	}
 
 	dsn, derr := ParseDSN(cfg.DSN)
 	if derr != nil {
-		// Invalid/missing DSN -> graceful no-op. Mark disabled, return the error
-		// so callers can log it, but the SDK stays safe to call.
 		c.enabled = false
 		c.initialized = true
 		c.logger.Warn("[Salopulse] disabled: " + derr.Error())
@@ -163,12 +123,10 @@ func (c *Client) Init(cfg Config) (err error) {
 	return nil
 }
 
-// disabled reports whether the client should no-op.
 func (c *Client) disabled() bool {
 	return !c.initialized || !c.enabled || c.buffer == nil
 }
 
-// sample reports whether an event should be kept given the sample rate.
 func (c *Client) sample() bool {
 	if c.sampleRate >= 1.0 {
 		return true
@@ -179,9 +137,6 @@ func (c *Client) sample() bool {
 	return rand.Float64() < c.sampleRate
 }
 
-// buildEvent constructs an event with the standard envelope, mirroring
-// Client#build_event. requestID may be "" (omitted). extraEnvelope adds keys
-// such as database_dialect.
 func (c *Client) buildEvent(eventType string, data map[string]any, requestID string, extraEnvelope map[string]any) *Event {
 	env := Envelope{
 		"sdk": SDKInfo{
@@ -190,8 +145,6 @@ func (c *Client) buildEvent(eventType string, data map[string]any, requestID str
 		},
 		"timestamp": time.Now().UTC().Format("2006-01-02T15:04:05.000Z07:00"),
 	}
-	// Compact semantics: include nullable keys only when non-empty, matching the
-	// Ruby SDK's .compact (which drops nil values).
 	if requestID != "" {
 		env["request_id"] = requestID
 	}
@@ -209,7 +162,6 @@ func (c *Client) buildEvent(eventType string, data map[string]any, requestID str
 	return &Event{Type: eventType, Data: data, Envelope: env}
 }
 
-// enqueue applies BeforeSend then pushes the event to the buffer.
 func (c *Client) enqueue(e *Event) bool {
 	if c.disabled() {
 		return false
@@ -223,8 +175,6 @@ func (c *Client) enqueue(e *Event) bool {
 	return c.buffer.Push(e)
 }
 
-// announceDeploy emits a deploy event when a release is configured. Mirrors
-// Client#announce_deploy!.
 func (c *Client) announceDeploy() {
 	defer func() { _ = recover() }()
 
@@ -266,7 +216,6 @@ func (c *Client) announceDeploy() {
 	c.enqueue(c.buildEvent("deploy", data, "", nil))
 }
 
-// Flush blocks until buffered events are sent or the timeout elapses.
 func (c *Client) Flush() {
 	if c.disabled() || c.flusher == nil {
 		return
@@ -274,7 +223,6 @@ func (c *Client) Flush() {
 	c.flusher.FlushAll(5 * time.Second)
 }
 
-// Close flushes and stops the background flusher.
 func (c *Client) Close() {
 	c.mu.Lock()
 	defer c.mu.Unlock()

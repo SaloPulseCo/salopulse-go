@@ -16,7 +16,7 @@ func (nopLogger) Error(string) {}
 func newTestTransport(url string) *Transport {
 	dsn := &DSN{APIKey: "k", Host: "h", Scheme: "http", IngestURL: url}
 	tr := NewTransport(dsn, Version, nopLogger{})
-	tr.sleep = func(time.Duration) {} // no real backoff in tests
+	tr.sleep = func(time.Duration) {}
 	return tr
 }
 

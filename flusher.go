@@ -5,9 +5,6 @@ import (
 	"time"
 )
 
-// Flusher periodically drains the buffer and sends batches via the transport on
-// a background goroutine, mirroring the Ruby SDK's Salopulse::Flusher. It can
-// be stopped, which flushes remaining events first.
 type Flusher struct {
 	buffer    *Buffer
 	transport *Transport
@@ -22,8 +19,6 @@ type Flusher struct {
 	live bool
 }
 
-// NewFlusher constructs a Flusher. A non-positive interval defaults to 5s and a
-// non-positive batchSize defaults to 100.
 func NewFlusher(buffer *Buffer, transport *Transport, interval time.Duration, batchSize int, logger Logger) *Flusher {
 	if interval <= 0 {
 		interval = 5 * time.Second
@@ -42,7 +37,6 @@ func NewFlusher(buffer *Buffer, transport *Transport, interval time.Duration, ba
 	}
 }
 
-// Start launches the background flush loop.
 func (f *Flusher) Start() {
 	f.mu.Lock()
 	if f.live {
@@ -78,7 +72,6 @@ func (f *Flusher) safeFlushOnce() {
 	f.FlushOnce()
 }
 
-// FlushOnce drains one batch and sends it. Returns the number of events sent.
 func (f *Flusher) FlushOnce() int {
 	events := f.buffer.Drain(f.batchSize)
 	if len(events) == 0 {
@@ -88,7 +81,6 @@ func (f *Flusher) FlushOnce() int {
 	return len(events)
 }
 
-// FlushAll drains and sends everything currently buffered, up to a deadline.
 func (f *Flusher) FlushAll(timeout time.Duration) int {
 	deadline := time.Now().Add(timeout)
 	total := 0
@@ -102,8 +94,6 @@ func (f *Flusher) FlushAll(timeout time.Duration) int {
 	return total
 }
 
-// Stop signals the loop to exit, flushing remaining events first. It is safe to
-// call multiple times.
 func (f *Flusher) Stop(timeout time.Duration) int {
 	total := 0
 	f.once.Do(func() {
@@ -120,7 +110,6 @@ func (f *Flusher) Stop(timeout time.Duration) int {
 	return total
 }
 
-// Alive reports whether the flush loop is running.
 func (f *Flusher) Alive() bool {
 	f.mu.Lock()
 	defer f.mu.Unlock()

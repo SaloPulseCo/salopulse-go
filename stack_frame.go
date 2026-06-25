@@ -7,7 +7,6 @@ import (
 
 const maxFrames = 50
 
-// StackFrame mirrors the contract's stack_frames[] entry shape.
 type StackFrame struct {
 	Filename    string `json:"filename"`
 	Lineno      int    `json:"lineno"`
@@ -17,12 +16,8 @@ type StackFrame struct {
 	InApp       bool   `json:"in_app"`
 }
 
-// frameMarkers identify framework/runtime files that are not in-app. Mirrors
-// the spirit of StackFrameBuilder::FRAMEWORK_MARKERS for Go.
 var frameMarkers = []string{"/go/pkg/mod/", "/usr/local/go/", "runtime/"}
 
-// captureStackFrames walks the call stack starting above skip frames and builds
-// contract-shaped frames. appRoot, when set, marks frames under it as in-app.
 func captureStackFrames(skip int, appRoot string) []StackFrame {
 	pcs := make([]uintptr, maxFrames)
 	n := runtime.Callers(skip, pcs)
@@ -72,7 +67,6 @@ func relativeFile(file, appRoot string) string {
 	return file
 }
 
-// shortFunc trims the package path from a fully-qualified function name.
 func shortFunc(fn string) string {
 	if i := strings.LastIndex(fn, "/"); i >= 0 {
 		fn = fn[i+1:]
@@ -80,7 +74,6 @@ func shortFunc(fn string) string {
 	return fn
 }
 
-// stackTrace renders frames into a newline-joined string (contract stack_trace).
 func stackTrace(frames []StackFrame) string {
 	var b strings.Builder
 	for i, f := range frames {

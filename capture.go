@@ -5,10 +5,6 @@ import (
 	"reflect"
 )
 
-// CaptureSQL records a SQL query. When ctx carries a request context, the event
-// is buffered in request scope (so N+1 detection and sequence numbering apply)
-// and flushed at request end; otherwise it is enqueued immediately. Mirrors
-// Client#capture_sql.
 func (c *Client) CaptureSQL(ctx context.Context, query string, durationMs, rowsReturned int) {
 	defer func() { _ = recover() }()
 	if c.disabled() || !c.sample() {
@@ -23,8 +19,6 @@ func (c *Client) CaptureSQL(ctx context.Context, query string, durationMs, rowsR
 		"duration_ms": durationMs,
 		"n1_detected": false,
 	}
-	// rows_returned is nullable; a negative sentinel means "unknown" and is
-	// omitted (matching the Ruby SDK's nil/compact behavior).
 	if rowsReturned >= 0 {
 		data["rows_returned"] = rowsReturned
 	}
@@ -46,8 +40,6 @@ func (c *Client) CaptureSQL(ctx context.Context, query string, durationMs, rowsR
 	c.enqueue(e)
 }
 
-// CaptureException records an error with a stack trace. Mirrors
-// Client#capture_exception.
 func (c *Client) CaptureException(ctx context.Context, err error) {
 	defer func() { _ = recover() }()
 	if c.disabled() || !c.sample() || err == nil {
@@ -77,8 +69,6 @@ func (c *Client) CaptureException(ctx context.Context, err error) {
 	c.enqueue(c.buildEvent("error", data, requestID, nil))
 }
 
-// CaptureMessage records a message as an error-type event with the given level.
-// Mirrors Client#capture_message.
 func (c *Client) CaptureMessage(ctx context.Context, message, level string) {
 	defer func() { _ = recover() }()
 	if c.disabled() || !c.sample() {
@@ -105,9 +95,6 @@ func (c *Client) CaptureMessage(ctx context.Context, message, level string) {
 	c.enqueue(c.buildEvent("error", data, requestID, nil))
 }
 
-// capturePerformance records a performance event for a request. Mirrors
-// Client#capture_performance. span_count = #sql + 1 when a request context is
-// present.
 func (c *Client) capturePerformance(rc *RequestContext, statusCode int, ip string, headers map[string]any, params map[string]any) {
 	defer func() { _ = recover() }()
 	if c.disabled() || !c.sample() || rc == nil {
@@ -134,8 +121,6 @@ func (c *Client) capturePerformance(rc *RequestContext, statusCode int, ip strin
 	c.enqueue(c.buildEvent("performance", data, rc.RequestID, nil))
 }
 
-// flushRequestScopeEvents flushes the SQL events collected during a request,
-// applying N+1 detection. Mirrors Client#flush_request_scope_events.
 func (c *Client) flushRequestScopeEvents(rc *RequestContext) {
 	defer func() { _ = recover() }()
 	if c.disabled() || rc == nil {
@@ -146,7 +131,6 @@ func (c *Client) flushRequestScopeEvents(rc *RequestContext) {
 	}
 }
 
-// errorClass derives a stable class name for an error value.
 func errorClass(err error) string {
 	t := reflect.TypeOf(err)
 	if t == nil {

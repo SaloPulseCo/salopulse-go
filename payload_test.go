@@ -6,8 +6,6 @@ import (
 	"testing"
 )
 
-// newTestClient returns an initialized client wired to a dummy DSN with the
-// flusher running but no real network use in these unit tests.
 func newTestClient(t *testing.T) *Client {
 	t.Helper()
 	c := &Client{}
@@ -134,7 +132,7 @@ func TestErrorEventShape(t *testing.T) {
 		if e.Type == "error" {
 			captured = e
 		}
-		return nil // drop so we don't actually buffer/send
+		return nil
 	}
 	c.CaptureException(ctx, errForTest("boom"))
 

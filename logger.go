@@ -5,10 +5,6 @@ import (
 	"os"
 )
 
-// Logger is the minimal logging interface used by the SDK. The host app may
-// supply its own implementation via Config.Logger; otherwise a stderr-backed
-// default that only emits warnings/errors is used (mirroring the Ruby SDK's
-// Logger::WARN default level).
 type Logger interface {
 	Warn(msg string)
 	Error(msg string)

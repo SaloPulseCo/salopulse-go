@@ -38,11 +38,9 @@ func TestN1Detection(t *testing.T) {
 	rc := NewRequestContext("/n1", "GET")
 	ctx := WithRequestContext(context.Background(), rc)
 
-	// Same fingerprint repeated to/over the threshold.
 	for i := 0; i < 3; i++ {
 		c.CaptureSQL(ctx, "SELECT * FROM posts WHERE user_id = 5", 2, 1)
 	}
-	// A distinct query below threshold.
 	c.CaptureSQL(ctx, "SELECT * FROM accounts WHERE id = 9", 1, 1)
 
 	events := rc.drainSQLForFlush(c.n1Threshold)

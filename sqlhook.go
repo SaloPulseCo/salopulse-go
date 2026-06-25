@@ -1,10 +1,3 @@
-// Package-level database/sql instrumentation helpers.
-//
-// This file provides an optional, dependency-light way to capture SQL queries
-// from database/sql by wrapping a driver.Driver. Register a wrapped driver and
-// open your *sql.DB through it; every query/exec is timed and forwarded to
-// CaptureSQL using the connection's context (so request-scope N+1 detection
-// applies when the context carries a request scope from Middleware).
 package salopulse
 
 import (
@@ -13,15 +6,6 @@ import (
 	"time"
 )
 
-// WrapDriver wraps an existing driver.Driver so that all queries and execs are
-// captured. dialect (e.g. "postgres") is recorded globally via
-// SetDatabaseDialect. Typical usage:
-//
-//	sql.Register("salopulse-postgres", salopulse.WrapDriver(&pq.Driver{}, "postgres"))
-//	db, _ := sql.Open("salopulse-postgres", dsn)
-//
-// Pass query contexts (db.QueryContext/ExecContext with the request's context)
-// to enable request-scope correlation and N+1 detection.
 func WrapDriver(d driver.Driver, dialect string) driver.Driver {
 	if dialect != "" {
 		SetDatabaseDialect(dialect)
@@ -52,7 +36,6 @@ func (c *wrappedConn) Prepare(query string) (driver.Stmt, error) {
 func (c *wrappedConn) Close() error              { return c.wrapped.Close() }
 func (c *wrappedConn) Begin() (driver.Tx, error) { return c.wrapped.Begin() }
 
-// ExecContext captures Exec statements when the underlying conn supports it.
 func (c *wrappedConn) ExecContext(ctx context.Context, query string, args []driver.NamedValue) (driver.Result, error) {
 	execer, ok := c.wrapped.(driver.ExecerContext)
 	if !ok {
@@ -70,7 +53,6 @@ func (c *wrappedConn) ExecContext(ctx context.Context, query string, args []driv
 	return res, err
 }
 
-// QueryContext captures Query statements when the underlying conn supports it.
 func (c *wrappedConn) QueryContext(ctx context.Context, query string, args []driver.NamedValue) (driver.Rows, error) {
 	queryer, ok := c.wrapped.(driver.QueryerContext)
 	if !ok {
@@ -110,7 +92,6 @@ func (s *wrappedStmt) Query(args []driver.Value) (driver.Rows, error) {
 	return rows, err
 }
 
-// captureFromHook forwards a captured query to the default client.
 func captureFromHook(ctx context.Context, query string, start time.Time, rows int64) {
 	durationMs := int(time.Since(start).Milliseconds())
 	rowsReturned := -1
@@ -120,7 +101,6 @@ func captureFromHook(ctx context.Context, query string, start time.Time, rows in
 	client().CaptureSQL(ctx, query, durationMs, rowsReturned)
 }
 
-// ensure interface assertions (compile-time documentation of capabilities).
 var (
 	_ driver.Driver         = (*wrappedDriver)(nil)
 	_ driver.Conn           = (*wrappedConn)(nil)

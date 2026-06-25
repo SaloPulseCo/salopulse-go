@@ -5,20 +5,12 @@ import (
 	"sync/atomic"
 )
 
-// dialectOverride lets the database/sql wrapper (or the host app) declare the
-// active SQL dialect. When unset, events report "unknown" (mirroring the Ruby
-// SDK's behavior outside of ActiveRecord).
-var dialectOverride atomic.Value // string
+var dialectOverride atomic.Value
 
-// SetDatabaseDialect declares the active SQL dialect ("postgres", "mysql",
-// "sqlite", "mssql"). It is honored by all subsequent CaptureSQL calls.
 func SetDatabaseDialect(dialect string) {
 	dialectOverride.Store(normalizeDialect(dialect))
 }
 
-// detectDialect resolves the dialect for a SQL event. It prefers an explicit
-// override, otherwise returns "unknown" (the query string is accepted for
-// future heuristic use and parity with the Ruby signature).
 func detectDialect(_ string) string {
 	if v, ok := dialectOverride.Load().(string); ok && v != "" {
 		return v
