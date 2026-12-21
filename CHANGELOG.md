@@ -3,7 +3,7 @@
 All notable changes to this project are documented here. This project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.0] - unreleased
+## [1.1.0] - 2026-12-21
 
 Hardening release. No exported function, type or field was removed or changed
 in signature; several behaviours changed and are listed first.
