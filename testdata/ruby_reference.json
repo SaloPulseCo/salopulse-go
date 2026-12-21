@@ -1,0 +1,1576 @@
+{
+  "sql": [
+    {
+      "sql": "SELECT * FROM users WHERE id = 1",
+      "dialect": "postgres",
+      "want": "SELECT * FROM users WHERE id = ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE id = 1",
+      "dialect": "mysql",
+      "want": "SELECT * FROM users WHERE id = ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE id = 1",
+      "dialect": "mssql",
+      "want": "SELECT * FROM users WHERE id = ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE id = 1",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM users WHERE id = ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE id = 1",
+      "dialect": "unknown",
+      "want": "SELECT * FROM users WHERE id = ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE email = 'a@b.com' AND age > 30",
+      "dialect": "postgres",
+      "want": "SELECT * FROM users WHERE email = ? AND age > ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE email = 'a@b.com' AND age > 30",
+      "dialect": "mysql",
+      "want": "SELECT * FROM users WHERE email = ? AND age > ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE email = 'a@b.com' AND age > 30",
+      "dialect": "mssql",
+      "want": "SELECT * FROM users WHERE email = ? AND age > ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE email = 'a@b.com' AND age > 30",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM users WHERE email = ? AND age > ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE email = 'a@b.com' AND age > 30",
+      "dialect": "unknown",
+      "want": "SELECT * FROM users WHERE email = ? AND age > ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE name = 'O''Brien'",
+      "dialect": "postgres",
+      "want": "SELECT * FROM users WHERE name = ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE name = 'O''Brien'",
+      "dialect": "mysql",
+      "want": "SELECT * FROM users WHERE name = ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE name = 'O''Brien'",
+      "dialect": "mssql",
+      "want": "SELECT * FROM users WHERE name = ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE name = 'O''Brien'",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM users WHERE name = ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE name = 'O''Brien'",
+      "dialect": "unknown",
+      "want": "SELECT * FROM users WHERE name = ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE name = 'it\\'s' AND x = 1",
+      "dialect": "postgres",
+      "want": "SELECT * FROM users WHERE name = ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE name = 'it\\'s' AND x = 1",
+      "dialect": "mysql",
+      "want": "SELECT * FROM users WHERE name = ? AND x = ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE name = 'it\\'s' AND x = 1",
+      "dialect": "mssql",
+      "want": "SELECT * FROM users WHERE name = ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE name = 'it\\'s' AND x = 1",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM users WHERE name = ?"
+    },
+    {
+      "sql": "SELECT * FROM users WHERE name = 'it\\'s' AND x = 1",
+      "dialect": "unknown",
+      "want": "SELECT * FROM users WHERE name = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'unterminated",
+      "dialect": "postgres",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'unterminated",
+      "dialect": "mysql",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'unterminated",
+      "dialect": "mssql",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'unterminated",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'unterminated",
+      "dialect": "unknown",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'abc'' AND b = 2",
+      "dialect": "postgres",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'abc'' AND b = 2",
+      "dialect": "mysql",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'abc'' AND b = 2",
+      "dialect": "mssql",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'abc'' AND b = 2",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'abc'' AND b = 2",
+      "dialect": "unknown",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = '' AND b = ''''",
+      "dialect": "postgres",
+      "want": "SELECT * FROM t WHERE a = ? AND b = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = '' AND b = ''''",
+      "dialect": "mysql",
+      "want": "SELECT * FROM t WHERE a = ? AND b = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = '' AND b = ''''",
+      "dialect": "mssql",
+      "want": "SELECT * FROM t WHERE a = ? AND b = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = '' AND b = ''''",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM t WHERE a = ? AND b = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = '' AND b = ''''",
+      "dialect": "unknown",
+      "want": "SELECT * FROM t WHERE a = ? AND b = ?"
+    },
+    {
+      "sql": "SELECT \"weird\"\"col\", 'v' FROM \"T1\" WHERE \"a'b\" = 'x'",
+      "dialect": "postgres",
+      "want": "SELECT \"weird\"\"col\", ? FROM \"T1\" WHERE \"a'b\" = ?"
+    },
+    {
+      "sql": "SELECT \"weird\"\"col\", 'v' FROM \"T1\" WHERE \"a'b\" = 'x'",
+      "dialect": "mysql",
+      "want": "SELECT ?, ? FROM ? WHERE ? = ?"
+    },
+    {
+      "sql": "SELECT \"weird\"\"col\", 'v' FROM \"T1\" WHERE \"a'b\" = 'x'",
+      "dialect": "mssql",
+      "want": "SELECT \"weird\"\"col\", ? FROM \"T1\" WHERE \"a'b\" = ?"
+    },
+    {
+      "sql": "SELECT \"weird\"\"col\", 'v' FROM \"T1\" WHERE \"a'b\" = 'x'",
+      "dialect": "sqlite",
+      "want": "SELECT \"weird\"\"col\", ? FROM \"T1\" WHERE \"a'b\" = ?"
+    },
+    {
+      "sql": "SELECT \"weird\"\"col\", 'v' FROM \"T1\" WHERE \"a'b\" = 'x'",
+      "dialect": "unknown",
+      "want": "SELECT \"weird\"\"col\", ? FROM \"T1\" WHERE \"a'b\" = ?"
+    },
+    {
+      "sql": "SELECT \"open FROM t WHERE a = 'x'",
+      "dialect": "postgres",
+      "want": "SELECT \"open FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT \"open FROM t WHERE a = 'x'",
+      "dialect": "mysql",
+      "want": "SELECT ?"
+    },
+    {
+      "sql": "SELECT \"open FROM t WHERE a = 'x'",
+      "dialect": "mssql",
+      "want": "SELECT \"open FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT \"open FROM t WHERE a = 'x'",
+      "dialect": "sqlite",
+      "want": "SELECT \"open FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT \"open FROM t WHERE a = 'x'",
+      "dialect": "unknown",
+      "want": "SELECT \"open FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT `col'x`, \"str\" FROM `t` WHERE a = \"it's\" AND b = 'say \"hi\"'",
+      "dialect": "postgres",
+      "want": "SELECT `col?"
+    },
+    {
+      "sql": "SELECT `col'x`, \"str\" FROM `t` WHERE a = \"it's\" AND b = 'say \"hi\"'",
+      "dialect": "mysql",
+      "want": "SELECT `col'x`, ? FROM `t` WHERE a = ? AND b = ?"
+    },
+    {
+      "sql": "SELECT `col'x`, \"str\" FROM `t` WHERE a = \"it's\" AND b = 'say \"hi\"'",
+      "dialect": "mssql",
+      "want": "SELECT `col?"
+    },
+    {
+      "sql": "SELECT `col'x`, \"str\" FROM `t` WHERE a = \"it's\" AND b = 'say \"hi\"'",
+      "dialect": "sqlite",
+      "want": "SELECT `col?"
+    },
+    {
+      "sql": "SELECT `col'x`, \"str\" FROM `t` WHERE a = \"it's\" AND b = 'say \"hi\"'",
+      "dialect": "unknown",
+      "want": "SELECT `col?"
+    },
+    {
+      "sql": "SELECT [col'x] FROM [dbo].[t] WHERE a = N'unicode' AND b = 0x1F",
+      "dialect": "postgres",
+      "want": "SELECT [col?"
+    },
+    {
+      "sql": "SELECT [col'x] FROM [dbo].[t] WHERE a = N'unicode' AND b = 0x1F",
+      "dialect": "mysql",
+      "want": "SELECT [col?"
+    },
+    {
+      "sql": "SELECT [col'x] FROM [dbo].[t] WHERE a = N'unicode' AND b = 0x1F",
+      "dialect": "mssql",
+      "want": "SELECT [col'x] FROM [dbo].[t] WHERE a = ? AND b = ?"
+    },
+    {
+      "sql": "SELECT [col'x] FROM [dbo].[t] WHERE a = N'unicode' AND b = 0x1F",
+      "dialect": "sqlite",
+      "want": "SELECT [col?"
+    },
+    {
+      "sql": "SELECT [col'x] FROM [dbo].[t] WHERE a = N'unicode' AND b = 0x1F",
+      "dialect": "unknown",
+      "want": "SELECT [col?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = E'esc\\'aped' AND b = e'x'",
+      "dialect": "postgres",
+      "want": "SELECT * FROM t WHERE a = ? AND b = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = E'esc\\'aped' AND b = e'x'",
+      "dialect": "mysql",
+      "want": "SELECT * FROM t WHERE a = E? AND b = e?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = E'esc\\'aped' AND b = e'x'",
+      "dialect": "mssql",
+      "want": "SELECT * FROM t WHERE a = E?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = E'esc\\'aped' AND b = e'x'",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM t WHERE a = E?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = E'esc\\'aped' AND b = e'x'",
+      "dialect": "unknown",
+      "want": "SELECT * FROM t WHERE a = E?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = B'1010' OR c = x'ff' OR d = n'nat' OR e = U&'d\\0061t'",
+      "dialect": "postgres",
+      "want": "SELECT * FROM t WHERE a = ? OR c = ? OR d = ? OR e = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = B'1010' OR c = x'ff' OR d = n'nat' OR e = U&'d\\0061t'",
+      "dialect": "mysql",
+      "want": "SELECT * FROM t WHERE a = ? OR c = ? OR d = ? OR e = U&?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = B'1010' OR c = x'ff' OR d = n'nat' OR e = U&'d\\0061t'",
+      "dialect": "mssql",
+      "want": "SELECT * FROM t WHERE a = ? OR c = ? OR d = ? OR e = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = B'1010' OR c = x'ff' OR d = n'nat' OR e = U&'d\\0061t'",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM t WHERE a = ? OR c = ? OR d = ? OR e = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = B'1010' OR c = x'ff' OR d = n'nat' OR e = U&'d\\0061t'",
+      "dialect": "unknown",
+      "want": "SELECT * FROM t WHERE a = ? OR c = ? OR d = ? OR e = ?"
+    },
+    {
+      "sql": "SELECT $$dollar 'quoted' text$$, $tag$body $$ inner$tag$, $1, $2",
+      "dialect": "postgres",
+      "want": "SELECT ?, ?, $1, $2"
+    },
+    {
+      "sql": "SELECT $$dollar 'quoted' text$$, $tag$body $$ inner$tag$, $1, $2",
+      "dialect": "mysql",
+      "want": "SELECT $$dollar ? text$$, $tag$body $$ inner$tag$, $1, $2"
+    },
+    {
+      "sql": "SELECT $$dollar 'quoted' text$$, $tag$body $$ inner$tag$, $1, $2",
+      "dialect": "mssql",
+      "want": "SELECT $$dollar ? text$$, $tag$body $$ inner$tag$, $1, $2"
+    },
+    {
+      "sql": "SELECT $$dollar 'quoted' text$$, $tag$body $$ inner$tag$, $1, $2",
+      "dialect": "sqlite",
+      "want": "SELECT ?, ?, $1, $2"
+    },
+    {
+      "sql": "SELECT $$dollar 'quoted' text$$, $tag$body $$ inner$tag$, $1, $2",
+      "dialect": "unknown",
+      "want": "SELECT ?, ?, $1, $2"
+    },
+    {
+      "sql": "SELECT $Tag$mixed case$tag$ FROM t",
+      "dialect": "postgres",
+      "want": "SELECT ? FROM t"
+    },
+    {
+      "sql": "SELECT $Tag$mixed case$tag$ FROM t",
+      "dialect": "mysql",
+      "want": "SELECT $Tag$mixed case$tag$ FROM t"
+    },
+    {
+      "sql": "SELECT $Tag$mixed case$tag$ FROM t",
+      "dialect": "mssql",
+      "want": "SELECT $Tag$mixed case$tag$ FROM t"
+    },
+    {
+      "sql": "SELECT $Tag$mixed case$tag$ FROM t",
+      "dialect": "sqlite",
+      "want": "SELECT ? FROM t"
+    },
+    {
+      "sql": "SELECT $Tag$mixed case$tag$ FROM t",
+      "dialect": "unknown",
+      "want": "SELECT ? FROM t"
+    },
+    {
+      "sql": "SELECT $x FROM t WHERE a = $1 AND b = '$1'",
+      "dialect": "postgres",
+      "want": "SELECT $x FROM t WHERE a = $1 AND b = ?"
+    },
+    {
+      "sql": "SELECT $x FROM t WHERE a = $1 AND b = '$1'",
+      "dialect": "mysql",
+      "want": "SELECT $x FROM t WHERE a = $1 AND b = ?"
+    },
+    {
+      "sql": "SELECT $x FROM t WHERE a = $1 AND b = '$1'",
+      "dialect": "mssql",
+      "want": "SELECT $x FROM t WHERE a = $1 AND b = ?"
+    },
+    {
+      "sql": "SELECT $x FROM t WHERE a = $1 AND b = '$1'",
+      "dialect": "sqlite",
+      "want": "SELECT $x FROM t WHERE a = $1 AND b = ?"
+    },
+    {
+      "sql": "SELECT $x FROM t WHERE a = $1 AND b = '$1'",
+      "dialect": "unknown",
+      "want": "SELECT $x FROM t WHERE a = $1 AND b = ?"
+    },
+    {
+      "sql": "SELECT * FROM t -- comment with 'quote\nWHERE a = 'v'",
+      "dialect": "postgres",
+      "want": "SELECT * FROM t -- comment with 'quote\nWHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t -- comment with 'quote\nWHERE a = 'v'",
+      "dialect": "mysql",
+      "want": "SELECT * FROM t -- comment with 'quote\nWHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t -- comment with 'quote\nWHERE a = 'v'",
+      "dialect": "mssql",
+      "want": "SELECT * FROM t -- comment with 'quote\nWHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t -- comment with 'quote\nWHERE a = 'v'",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM t -- comment with 'quote\nWHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t -- comment with 'quote\nWHERE a = 'v'",
+      "dialect": "unknown",
+      "want": "SELECT * FROM t -- comment with 'quote\nWHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t /* block 'quote' */ WHERE a = 'v' /* unterminated",
+      "dialect": "postgres",
+      "want": "SELECT * FROM t /* block 'quote' */ WHERE a = ? /* unterminated"
+    },
+    {
+      "sql": "SELECT * FROM t /* block 'quote' */ WHERE a = 'v' /* unterminated",
+      "dialect": "mysql",
+      "want": "SELECT * FROM t /* block 'quote' */ WHERE a = ? /* unterminated"
+    },
+    {
+      "sql": "SELECT * FROM t /* block 'quote' */ WHERE a = 'v' /* unterminated",
+      "dialect": "mssql",
+      "want": "SELECT * FROM t /* block 'quote' */ WHERE a = ? /* unterminated"
+    },
+    {
+      "sql": "SELECT * FROM t /* block 'quote' */ WHERE a = 'v' /* unterminated",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM t /* block 'quote' */ WHERE a = ? /* unterminated"
+    },
+    {
+      "sql": "SELECT * FROM t /* block 'quote' */ WHERE a = 'v' /* unterminated",
+      "dialect": "unknown",
+      "want": "SELECT * FROM t /* block 'quote' */ WHERE a = ? /* unterminated"
+    },
+    {
+      "sql": "SELECT * FROM t # mysql comment 'q\nWHERE a = 1",
+      "dialect": "postgres",
+      "want": "SELECT * FROM t # mysql comment ?"
+    },
+    {
+      "sql": "SELECT * FROM t # mysql comment 'q\nWHERE a = 1",
+      "dialect": "mysql",
+      "want": "SELECT * FROM t # mysql comment 'q\nWHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t # mysql comment 'q\nWHERE a = 1",
+      "dialect": "mssql",
+      "want": "SELECT * FROM t # mysql comment ?"
+    },
+    {
+      "sql": "SELECT * FROM t # mysql comment 'q\nWHERE a = 1",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM t # mysql comment ?"
+    },
+    {
+      "sql": "SELECT * FROM t # mysql comment 'q\nWHERE a = 1",
+      "dialect": "unknown",
+      "want": "SELECT * FROM t # mysql comment ?"
+    },
+    {
+      "sql": "SELECT 1--2 FROM t",
+      "dialect": "postgres",
+      "want": "SELECT ?--? FROM t"
+    },
+    {
+      "sql": "SELECT 1--2 FROM t",
+      "dialect": "mysql",
+      "want": "SELECT ?--? FROM t"
+    },
+    {
+      "sql": "SELECT 1--2 FROM t",
+      "dialect": "mssql",
+      "want": "SELECT ?--? FROM t"
+    },
+    {
+      "sql": "SELECT 1--2 FROM t",
+      "dialect": "sqlite",
+      "want": "SELECT ?--? FROM t"
+    },
+    {
+      "sql": "SELECT 1--2 FROM t",
+      "dialect": "unknown",
+      "want": "SELECT ?--? FROM t"
+    },
+    {
+      "sql": "SELECT 1 -- trailing",
+      "dialect": "postgres",
+      "want": "SELECT ? -- trailing"
+    },
+    {
+      "sql": "SELECT 1 -- trailing",
+      "dialect": "mysql",
+      "want": "SELECT ? -- trailing"
+    },
+    {
+      "sql": "SELECT 1 -- trailing",
+      "dialect": "mssql",
+      "want": "SELECT ? -- trailing"
+    },
+    {
+      "sql": "SELECT 1 -- trailing",
+      "dialect": "sqlite",
+      "want": "SELECT ? -- trailing"
+    },
+    {
+      "sql": "SELECT 1 -- trailing",
+      "dialect": "unknown",
+      "want": "SELECT ? -- trailing"
+    },
+    {
+      "sql": "SELECT a--",
+      "dialect": "postgres",
+      "want": "SELECT a--"
+    },
+    {
+      "sql": "SELECT a--",
+      "dialect": "mysql",
+      "want": "SELECT a--"
+    },
+    {
+      "sql": "SELECT a--",
+      "dialect": "mssql",
+      "want": "SELECT a--"
+    },
+    {
+      "sql": "SELECT a--",
+      "dialect": "sqlite",
+      "want": "SELECT a--"
+    },
+    {
+      "sql": "SELECT a--",
+      "dialect": "unknown",
+      "want": "SELECT a--"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE id IN (1, 2, 3) AND name IN ('a','b') and x in(4)",
+      "dialect": "postgres",
+      "want": "SELECT * FROM t WHERE id IN (?) AND name IN (?) and x in (?)"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE id IN (1, 2, 3) AND name IN ('a','b') and x in(4)",
+      "dialect": "mysql",
+      "want": "SELECT * FROM t WHERE id IN (?) AND name IN (?) and x in (?)"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE id IN (1, 2, 3) AND name IN ('a','b') and x in(4)",
+      "dialect": "mssql",
+      "want": "SELECT * FROM t WHERE id IN (?) AND name IN (?) and x in (?)"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE id IN (1, 2, 3) AND name IN ('a','b') and x in(4)",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM t WHERE id IN (?) AND name IN (?) and x in (?)"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE id IN (1, 2, 3) AND name IN ('a','b') and x in(4)",
+      "dialect": "unknown",
+      "want": "SELECT * FROM t WHERE id IN (?) AND name IN (?) and x in (?)"
+    },
+    {
+      "sql": "SELECT * FROM orders2 o1 JOIN t0 ON o1.id = t0.id WHERE o1.total > 12.50",
+      "dialect": "postgres",
+      "want": "SELECT * FROM orders2 o1 JOIN t0 ON o1.id = t0.id WHERE o1.total > ?"
+    },
+    {
+      "sql": "SELECT * FROM orders2 o1 JOIN t0 ON o1.id = t0.id WHERE o1.total > 12.50",
+      "dialect": "mysql",
+      "want": "SELECT * FROM orders2 o1 JOIN t0 ON o1.id = t0.id WHERE o1.total > ?"
+    },
+    {
+      "sql": "SELECT * FROM orders2 o1 JOIN t0 ON o1.id = t0.id WHERE o1.total > 12.50",
+      "dialect": "mssql",
+      "want": "SELECT * FROM orders2 o1 JOIN t0 ON o1.id = t0.id WHERE o1.total > ?"
+    },
+    {
+      "sql": "SELECT * FROM orders2 o1 JOIN t0 ON o1.id = t0.id WHERE o1.total > 12.50",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM orders2 o1 JOIN t0 ON o1.id = t0.id WHERE o1.total > ?"
+    },
+    {
+      "sql": "SELECT * FROM orders2 o1 JOIN t0 ON o1.id = t0.id WHERE o1.total > 12.50",
+      "dialect": "unknown",
+      "want": "SELECT * FROM orders2 o1 JOIN t0 ON o1.id = t0.id WHERE o1.total > ?"
+    },
+    {
+      "sql": "SELECT 1.5e10, 2E-3, 3e, 4.5.6, 7abc, abc8, 0x1f, 0XAB, 0xZZ, 1_000, @p1, $1, :id1",
+      "dialect": "postgres",
+      "want": "SELECT ?, ?, 3e, ?.?, 7abc, abc8, ?, ?, 0xZZ, 1_000, @p1, $1, :id1"
+    },
+    {
+      "sql": "SELECT 1.5e10, 2E-3, 3e, 4.5.6, 7abc, abc8, 0x1f, 0XAB, 0xZZ, 1_000, @p1, $1, :id1",
+      "dialect": "mysql",
+      "want": "SELECT ?, ?, 3e, ?.?, 7abc, abc8, ?, ?, 0xZZ, 1_000, @p1, $1, :id1"
+    },
+    {
+      "sql": "SELECT 1.5e10, 2E-3, 3e, 4.5.6, 7abc, abc8, 0x1f, 0XAB, 0xZZ, 1_000, @p1, $1, :id1",
+      "dialect": "mssql",
+      "want": "SELECT ?, ?, 3e, ?.?, 7abc, abc8, ?, ?, 0xZZ, 1_000, @p1, $1, :id1"
+    },
+    {
+      "sql": "SELECT 1.5e10, 2E-3, 3e, 4.5.6, 7abc, abc8, 0x1f, 0XAB, 0xZZ, 1_000, @p1, $1, :id1",
+      "dialect": "sqlite",
+      "want": "SELECT ?, ?, 3e, ?.?, 7abc, abc8, ?, ?, 0xZZ, 1_000, @p1, $1, :id1"
+    },
+    {
+      "sql": "SELECT 1.5e10, 2E-3, 3e, 4.5.6, 7abc, abc8, 0x1f, 0XAB, 0xZZ, 1_000, @p1, $1, :id1",
+      "dialect": "unknown",
+      "want": "SELECT ?, ?, 3e, ?.?, 7abc, abc8, ?, ?, 0xZZ, 1_000, @p1, $1, :id1"
+    },
+    {
+      "sql": "UPDATE t SET a = 1.5e, b = 10e+5x, c = .5, d = 5., e = -3",
+      "dialect": "postgres",
+      "want": "UPDATE t SET a = ?.5e, b = 10e+5x, c = .?, d = ?., e = -?"
+    },
+    {
+      "sql": "UPDATE t SET a = 1.5e, b = 10e+5x, c = .5, d = 5., e = -3",
+      "dialect": "mysql",
+      "want": "UPDATE t SET a = ?.5e, b = 10e+5x, c = .?, d = ?., e = -?"
+    },
+    {
+      "sql": "UPDATE t SET a = 1.5e, b = 10e+5x, c = .5, d = 5., e = -3",
+      "dialect": "mssql",
+      "want": "UPDATE t SET a = ?.5e, b = 10e+5x, c = .?, d = ?., e = -?"
+    },
+    {
+      "sql": "UPDATE t SET a = 1.5e, b = 10e+5x, c = .5, d = 5., e = -3",
+      "dialect": "sqlite",
+      "want": "UPDATE t SET a = ?.5e, b = 10e+5x, c = .?, d = ?., e = -?"
+    },
+    {
+      "sql": "UPDATE t SET a = 1.5e, b = 10e+5x, c = .5, d = 5., e = -3",
+      "dialect": "unknown",
+      "want": "UPDATE t SET a = ?.5e, b = 10e+5x, c = .?, d = ?., e = -?"
+    },
+    {
+      "sql": "INSERT INTO t (a, b) VALUES ('x', 'y'), ('z', NULL), (1, 2.0)",
+      "dialect": "postgres",
+      "want": "INSERT INTO t (a, b) VALUES (?, ?), (?, NULL), (?, ?)"
+    },
+    {
+      "sql": "INSERT INTO t (a, b) VALUES ('x', 'y'), ('z', NULL), (1, 2.0)",
+      "dialect": "mysql",
+      "want": "INSERT INTO t (a, b) VALUES (?, ?), (?, NULL), (?, ?)"
+    },
+    {
+      "sql": "INSERT INTO t (a, b) VALUES ('x', 'y'), ('z', NULL), (1, 2.0)",
+      "dialect": "mssql",
+      "want": "INSERT INTO t (a, b) VALUES (?, ?), (?, NULL), (?, ?)"
+    },
+    {
+      "sql": "INSERT INTO t (a, b) VALUES ('x', 'y'), ('z', NULL), (1, 2.0)",
+      "dialect": "sqlite",
+      "want": "INSERT INTO t (a, b) VALUES (?, ?), (?, NULL), (?, ?)"
+    },
+    {
+      "sql": "INSERT INTO t (a, b) VALUES ('x', 'y'), ('z', NULL), (1, 2.0)",
+      "dialect": "unknown",
+      "want": "INSERT INTO t (a, b) VALUES (?, ?), (?, NULL), (?, ?)"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a LIKE '%50\\%%' AND b = 2",
+      "dialect": "postgres",
+      "want": "SELECT * FROM t WHERE a LIKE ? AND b = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a LIKE '%50\\%%' AND b = 2",
+      "dialect": "mysql",
+      "want": "SELECT * FROM t WHERE a LIKE ? AND b = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a LIKE '%50\\%%' AND b = 2",
+      "dialect": "mssql",
+      "want": "SELECT * FROM t WHERE a LIKE ? AND b = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a LIKE '%50\\%%' AND b = 2",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM t WHERE a LIKE ? AND b = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a LIKE '%50\\%%' AND b = 2",
+      "dialect": "unknown",
+      "want": "SELECT * FROM t WHERE a LIKE ? AND b = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE j->>'key' = 'v' AND k @> '{\"a\":1}'",
+      "dialect": "postgres",
+      "want": "SELECT * FROM t WHERE j->>? = ? AND k @> ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE j->>'key' = 'v' AND k @> '{\"a\":1}'",
+      "dialect": "mysql",
+      "want": "SELECT * FROM t WHERE j->>? = ? AND k @> ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE j->>'key' = 'v' AND k @> '{\"a\":1}'",
+      "dialect": "mssql",
+      "want": "SELECT * FROM t WHERE j->>? = ? AND k @> ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE j->>'key' = 'v' AND k @> '{\"a\":1}'",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM t WHERE j->>? = ? AND k @> ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE j->>'key' = 'v' AND k @> '{\"a\":1}'",
+      "dialect": "unknown",
+      "want": "SELECT * FROM t WHERE j->>? = ? AND k @> ?"
+    },
+    {
+      "sql": "SELECT 'a' 'b', 'c'||'d', '' FROM t",
+      "dialect": "postgres",
+      "want": "SELECT ? ?, ?||?, ? FROM t"
+    },
+    {
+      "sql": "SELECT 'a' 'b', 'c'||'d', '' FROM t",
+      "dialect": "mysql",
+      "want": "SELECT ? ?, ?||?, ? FROM t"
+    },
+    {
+      "sql": "SELECT 'a' 'b', 'c'||'d', '' FROM t",
+      "dialect": "mssql",
+      "want": "SELECT ? ?, ?||?, ? FROM t"
+    },
+    {
+      "sql": "SELECT 'a' 'b', 'c'||'d', '' FROM t",
+      "dialect": "sqlite",
+      "want": "SELECT ? ?, ?||?, ? FROM t"
+    },
+    {
+      "sql": "SELECT 'a' 'b', 'c'||'d', '' FROM t",
+      "dialect": "unknown",
+      "want": "SELECT ? ?, ?||?, ? FROM t"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = '''' AND b = '\\\\' AND c = 3",
+      "dialect": "postgres",
+      "want": "SELECT * FROM t WHERE a = ? AND b = ? AND c = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = '''' AND b = '\\\\' AND c = 3",
+      "dialect": "mysql",
+      "want": "SELECT * FROM t WHERE a = ? AND b = ? AND c = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = '''' AND b = '\\\\' AND c = 3",
+      "dialect": "mssql",
+      "want": "SELECT * FROM t WHERE a = ? AND b = ? AND c = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = '''' AND b = '\\\\' AND c = 3",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = '''' AND b = '\\\\' AND c = 3",
+      "dialect": "unknown",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = '\\",
+      "dialect": "postgres",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = '\\",
+      "dialect": "mysql",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = '\\",
+      "dialect": "mssql",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = '\\",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = '\\",
+      "dialect": "unknown",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = \"dq \\\" str\" AND b = \"x\"\"y\"",
+      "dialect": "postgres",
+      "want": "SELECT * FROM t WHERE a = \"dq \\\" str\" AND b = \"x\"\"y\""
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = \"dq \\\" str\" AND b = \"x\"\"y\"",
+      "dialect": "mysql",
+      "want": "SELECT * FROM t WHERE a = ? AND b = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = \"dq \\\" str\" AND b = \"x\"\"y\"",
+      "dialect": "mssql",
+      "want": "SELECT * FROM t WHERE a = \"dq \\\" str\" AND b = \"x\"\"y\""
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = \"dq \\\" str\" AND b = \"x\"\"y\"",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM t WHERE a = \"dq \\\" str\" AND b = \"x\"\"y\""
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = \"dq \\\" str\" AND b = \"x\"\"y\"",
+      "dialect": "unknown",
+      "want": "SELECT * FROM t WHERE a = \"dq \\\" str\" AND b = \"x\"\"y\""
+    },
+    {
+      "sql": "select * from t where ünïcode1 = 'değer' and x = 2é and y = é3 and z = 4",
+      "dialect": "postgres",
+      "want": "select * from t where ünïcode1 = ? and x = 2é and y = é? and z = ?"
+    },
+    {
+      "sql": "select * from t where ünïcode1 = 'değer' and x = 2é and y = é3 and z = 4",
+      "dialect": "mysql",
+      "want": "select * from t where ünïcode1 = ? and x = 2é and y = é? and z = ?"
+    },
+    {
+      "sql": "select * from t where ünïcode1 = 'değer' and x = 2é and y = é3 and z = 4",
+      "dialect": "mssql",
+      "want": "select * from t where ünïcode1 = ? and x = 2é and y = é? and z = ?"
+    },
+    {
+      "sql": "select * from t where ünïcode1 = 'değer' and x = 2é and y = é3 and z = 4",
+      "dialect": "sqlite",
+      "want": "select * from t where ünïcode1 = ? and x = 2é and y = é? and z = ?"
+    },
+    {
+      "sql": "select * from t where ünïcode1 = 'değer' and x = 2é and y = é3 and z = 4",
+      "dialect": "unknown",
+      "want": "select * from t where ünïcode1 = ? and x = 2é and y = é? and z = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE created_at > '2026-01-01 00:00:00' LIMIT 10 OFFSET 20",
+      "dialect": "postgres",
+      "want": "SELECT * FROM t WHERE created_at > ? LIMIT ? OFFSET ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE created_at > '2026-01-01 00:00:00' LIMIT 10 OFFSET 20",
+      "dialect": "mysql",
+      "want": "SELECT * FROM t WHERE created_at > ? LIMIT ? OFFSET ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE created_at > '2026-01-01 00:00:00' LIMIT 10 OFFSET 20",
+      "dialect": "mssql",
+      "want": "SELECT * FROM t WHERE created_at > ? LIMIT ? OFFSET ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE created_at > '2026-01-01 00:00:00' LIMIT 10 OFFSET 20",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM t WHERE created_at > ? LIMIT ? OFFSET ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE created_at > '2026-01-01 00:00:00' LIMIT 10 OFFSET 20",
+      "dialect": "unknown",
+      "want": "SELECT * FROM t WHERE created_at > ? LIMIT ? OFFSET ?"
+    },
+    {
+      "sql": "CALL p('a', 1, $q$it's$q$)",
+      "dialect": "postgres",
+      "want": "CALL p(?, ?, ?)"
+    },
+    {
+      "sql": "CALL p('a', 1, $q$it's$q$)",
+      "dialect": "mysql",
+      "want": "CALL p(?"
+    },
+    {
+      "sql": "CALL p('a', 1, $q$it's$q$)",
+      "dialect": "mssql",
+      "want": "CALL p(?"
+    },
+    {
+      "sql": "CALL p('a', 1, $q$it's$q$)",
+      "dialect": "sqlite",
+      "want": "CALL p(?, ?, ?)"
+    },
+    {
+      "sql": "CALL p('a', 1, $q$it's$q$)",
+      "dialect": "unknown",
+      "want": "CALL p(?, ?, ?)"
+    },
+    {
+      "sql": "SELECT xn'abc', _n'abc', bx'1' FROM t",
+      "dialect": "postgres",
+      "want": "SELECT xn?, _n?, bx? FROM t"
+    },
+    {
+      "sql": "SELECT xn'abc', _n'abc', bx'1' FROM t",
+      "dialect": "mysql",
+      "want": "SELECT xn?, _n?, bx? FROM t"
+    },
+    {
+      "sql": "SELECT xn'abc', _n'abc', bx'1' FROM t",
+      "dialect": "mssql",
+      "want": "SELECT xn?, _n?, bx? FROM t"
+    },
+    {
+      "sql": "SELECT xn'abc', _n'abc', bx'1' FROM t",
+      "dialect": "sqlite",
+      "want": "SELECT xn?, _n?, bx? FROM t"
+    },
+    {
+      "sql": "SELECT xn'abc', _n'abc', bx'1' FROM t",
+      "dialect": "unknown",
+      "want": "SELECT xn?, _n?, bx? FROM t"
+    },
+    {
+      "sql": "",
+      "dialect": "postgres",
+      "want": ""
+    },
+    {
+      "sql": "",
+      "dialect": "mysql",
+      "want": ""
+    },
+    {
+      "sql": "",
+      "dialect": "mssql",
+      "want": ""
+    },
+    {
+      "sql": "",
+      "dialect": "sqlite",
+      "want": ""
+    },
+    {
+      "sql": "",
+      "dialect": "unknown",
+      "want": ""
+    },
+    {
+      "sql": "SELECT 'a'--'b'\n, 'c'",
+      "dialect": "postgres",
+      "want": "SELECT ?--'b'\n, ?"
+    },
+    {
+      "sql": "SELECT 'a'--'b'\n, 'c'",
+      "dialect": "mysql",
+      "want": "SELECT ?--?\n, ?"
+    },
+    {
+      "sql": "SELECT 'a'--'b'\n, 'c'",
+      "dialect": "mssql",
+      "want": "SELECT ?--'b'\n, ?"
+    },
+    {
+      "sql": "SELECT 'a'--'b'\n, 'c'",
+      "dialect": "sqlite",
+      "want": "SELECT ?--'b'\n, ?"
+    },
+    {
+      "sql": "SELECT 'a'--'b'\n, 'c'",
+      "dialect": "unknown",
+      "want": "SELECT ?--'b'\n, ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'x' AND b IN ( 1 ,2 , 3 ) AND c IN (?, ?)",
+      "dialect": "postgres",
+      "want": "SELECT * FROM t WHERE a = ? AND b IN (?) AND c IN (?)"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'x' AND b IN ( 1 ,2 , 3 ) AND c IN (?, ?)",
+      "dialect": "mysql",
+      "want": "SELECT * FROM t WHERE a = ? AND b IN (?) AND c IN (?)"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'x' AND b IN ( 1 ,2 , 3 ) AND c IN (?, ?)",
+      "dialect": "mssql",
+      "want": "SELECT * FROM t WHERE a = ? AND b IN (?) AND c IN (?)"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'x' AND b IN ( 1 ,2 , 3 ) AND c IN (?, ?)",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM t WHERE a = ? AND b IN (?) AND c IN (?)"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'x' AND b IN ( 1 ,2 , 3 ) AND c IN (?, ?)",
+      "dialect": "unknown",
+      "want": "SELECT * FROM t WHERE a = ? AND b IN (?) AND c IN (?)"
+    },
+    {
+      "sql": "SELECT $$ unterminated dollar 'x' FROM t",
+      "dialect": "postgres",
+      "want": "SELECT $$ unterminated dollar ? FROM t"
+    },
+    {
+      "sql": "SELECT $$ unterminated dollar 'x' FROM t",
+      "dialect": "mysql",
+      "want": "SELECT $$ unterminated dollar ? FROM t"
+    },
+    {
+      "sql": "SELECT $$ unterminated dollar 'x' FROM t",
+      "dialect": "mssql",
+      "want": "SELECT $$ unterminated dollar ? FROM t"
+    },
+    {
+      "sql": "SELECT $$ unterminated dollar 'x' FROM t",
+      "dialect": "sqlite",
+      "want": "SELECT $$ unterminated dollar ? FROM t"
+    },
+    {
+      "sql": "SELECT $$ unterminated dollar 'x' FROM t",
+      "dialect": "unknown",
+      "want": "SELECT $$ unterminated dollar ? FROM t"
+    },
+    {
+      "sql": "SELECT $a$ one $b$ two $a$ three $b$ 'z'",
+      "dialect": "postgres",
+      "want": "SELECT ? three $b$ ?"
+    },
+    {
+      "sql": "SELECT $a$ one $b$ two $a$ three $b$ 'z'",
+      "dialect": "mysql",
+      "want": "SELECT $a$ one $b$ two $a$ three $b$ ?"
+    },
+    {
+      "sql": "SELECT $a$ one $b$ two $a$ three $b$ 'z'",
+      "dialect": "mssql",
+      "want": "SELECT $a$ one $b$ two $a$ three $b$ ?"
+    },
+    {
+      "sql": "SELECT $a$ one $b$ two $a$ three $b$ 'z'",
+      "dialect": "sqlite",
+      "want": "SELECT ? three $b$ ?"
+    },
+    {
+      "sql": "SELECT $a$ one $b$ two $a$ three $b$ 'z'",
+      "dialect": "unknown",
+      "want": "SELECT ? three $b$ ?"
+    },
+    {
+      "sql": "SELECT 'tab\there', 'new\nline' FROM t WHERE x = 'y' -- c",
+      "dialect": "postgres",
+      "want": "SELECT ?, ? FROM t WHERE x = ? -- c"
+    },
+    {
+      "sql": "SELECT 'tab\there', 'new\nline' FROM t WHERE x = 'y' -- c",
+      "dialect": "mysql",
+      "want": "SELECT ?, ? FROM t WHERE x = ? -- c"
+    },
+    {
+      "sql": "SELECT 'tab\there', 'new\nline' FROM t WHERE x = 'y' -- c",
+      "dialect": "mssql",
+      "want": "SELECT ?, ? FROM t WHERE x = ? -- c"
+    },
+    {
+      "sql": "SELECT 'tab\there', 'new\nline' FROM t WHERE x = 'y' -- c",
+      "dialect": "sqlite",
+      "want": "SELECT ?, ? FROM t WHERE x = ? -- c"
+    },
+    {
+      "sql": "SELECT 'tab\there', 'new\nline' FROM t WHERE x = 'y' -- c",
+      "dialect": "unknown",
+      "want": "SELECT ?, ? FROM t WHERE x = ? -- c"
+    },
+    {
+      "sql": "DELETE FROM t WHERE token = 'sk_live_abc123' AND n = 007",
+      "dialect": "postgres",
+      "want": "DELETE FROM t WHERE token = ? AND n = ?"
+    },
+    {
+      "sql": "DELETE FROM t WHERE token = 'sk_live_abc123' AND n = 007",
+      "dialect": "mysql",
+      "want": "DELETE FROM t WHERE token = ? AND n = ?"
+    },
+    {
+      "sql": "DELETE FROM t WHERE token = 'sk_live_abc123' AND n = 007",
+      "dialect": "mssql",
+      "want": "DELETE FROM t WHERE token = ? AND n = ?"
+    },
+    {
+      "sql": "DELETE FROM t WHERE token = 'sk_live_abc123' AND n = 007",
+      "dialect": "sqlite",
+      "want": "DELETE FROM t WHERE token = ? AND n = ?"
+    },
+    {
+      "sql": "DELETE FROM t WHERE token = 'sk_live_abc123' AND n = 007",
+      "dialect": "unknown",
+      "want": "DELETE FROM t WHERE token = ? AND n = ?"
+    },
+    {
+      "sql": "SELECT * FROM `db`.`t` WHERE `a` = 'b' -- x\n AND c = \"d\" #y\n AND e = 1",
+      "dialect": "postgres",
+      "want": "SELECT * FROM `db`.`t` WHERE `a` = ? -- x\n AND c = \"d\" #y\n AND e = ?"
+    },
+    {
+      "sql": "SELECT * FROM `db`.`t` WHERE `a` = 'b' -- x\n AND c = \"d\" #y\n AND e = 1",
+      "dialect": "mysql",
+      "want": "SELECT * FROM `db`.`t` WHERE `a` = ? -- x\n AND c = ? #y\n AND e = ?"
+    },
+    {
+      "sql": "SELECT * FROM `db`.`t` WHERE `a` = 'b' -- x\n AND c = \"d\" #y\n AND e = 1",
+      "dialect": "mssql",
+      "want": "SELECT * FROM `db`.`t` WHERE `a` = ? -- x\n AND c = \"d\" #y\n AND e = ?"
+    },
+    {
+      "sql": "SELECT * FROM `db`.`t` WHERE `a` = 'b' -- x\n AND c = \"d\" #y\n AND e = 1",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM `db`.`t` WHERE `a` = ? -- x\n AND c = \"d\" #y\n AND e = ?"
+    },
+    {
+      "sql": "SELECT * FROM `db`.`t` WHERE `a` = 'b' -- x\n AND c = \"d\" #y\n AND e = 1",
+      "dialect": "unknown",
+      "want": "SELECT * FROM `db`.`t` WHERE `a` = ? -- x\n AND c = \"d\" #y\n AND e = ?"
+    },
+    {
+      "sql": "SELECT '100%' AS pct, \"col name\" FROM t WHERE x = 'y''z''' AND q = 9",
+      "dialect": "postgres",
+      "want": "SELECT ? AS pct, \"col name\" FROM t WHERE x = ? AND q = ?"
+    },
+    {
+      "sql": "SELECT '100%' AS pct, \"col name\" FROM t WHERE x = 'y''z''' AND q = 9",
+      "dialect": "mysql",
+      "want": "SELECT ? AS pct, ? FROM t WHERE x = ? AND q = ?"
+    },
+    {
+      "sql": "SELECT '100%' AS pct, \"col name\" FROM t WHERE x = 'y''z''' AND q = 9",
+      "dialect": "mssql",
+      "want": "SELECT ? AS pct, \"col name\" FROM t WHERE x = ? AND q = ?"
+    },
+    {
+      "sql": "SELECT '100%' AS pct, \"col name\" FROM t WHERE x = 'y''z''' AND q = 9",
+      "dialect": "sqlite",
+      "want": "SELECT ? AS pct, \"col name\" FROM t WHERE x = ? AND q = ?"
+    },
+    {
+      "sql": "SELECT '100%' AS pct, \"col name\" FROM t WHERE x = 'y''z''' AND q = 9",
+      "dialect": "unknown",
+      "want": "SELECT ? AS pct, \"col name\" FROM t WHERE x = ? AND q = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'x''",
+      "dialect": "postgres",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'x''",
+      "dialect": "mysql",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'x''",
+      "dialect": "mssql",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'x''",
+      "dialect": "sqlite",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT * FROM t WHERE a = 'x''",
+      "dialect": "unknown",
+      "want": "SELECT * FROM t WHERE a = ?"
+    },
+    {
+      "sql": "SELECT 'a''b''' , 1",
+      "dialect": "postgres",
+      "want": "SELECT ? , ?"
+    },
+    {
+      "sql": "SELECT 'a''b''' , 1",
+      "dialect": "mysql",
+      "want": "SELECT ? , ?"
+    },
+    {
+      "sql": "SELECT 'a''b''' , 1",
+      "dialect": "mssql",
+      "want": "SELECT ? , ?"
+    },
+    {
+      "sql": "SELECT 'a''b''' , 1",
+      "dialect": "sqlite",
+      "want": "SELECT ? , ?"
+    },
+    {
+      "sql": "SELECT 'a''b''' , 1",
+      "dialect": "unknown",
+      "want": "SELECT ? , ?"
+    },
+    {
+      "sql": "SELECT 1e5e, 1.e5, 1.2.3e4, 12e3.4 FROM t",
+      "dialect": "postgres",
+      "want": "SELECT 1e5e, ?.e5, ?.?, ?.? FROM t"
+    },
+    {
+      "sql": "SELECT 1e5e, 1.e5, 1.2.3e4, 12e3.4 FROM t",
+      "dialect": "mysql",
+      "want": "SELECT 1e5e, ?.e5, ?.?, ?.? FROM t"
+    },
+    {
+      "sql": "SELECT 1e5e, 1.e5, 1.2.3e4, 12e3.4 FROM t",
+      "dialect": "mssql",
+      "want": "SELECT 1e5e, ?.e5, ?.?, ?.? FROM t"
+    },
+    {
+      "sql": "SELECT 1e5e, 1.e5, 1.2.3e4, 12e3.4 FROM t",
+      "dialect": "sqlite",
+      "want": "SELECT 1e5e, ?.e5, ?.?, ?.? FROM t"
+    },
+    {
+      "sql": "SELECT 1e5e, 1.e5, 1.2.3e4, 12e3.4 FROM t",
+      "dialect": "unknown",
+      "want": "SELECT 1e5e, ?.e5, ?.?, ?.? FROM t"
+    }
+  ],
+  "keys": [
+    {
+      "key": "password",
+      "want": true
+    },
+    {
+      "key": "current_password",
+      "want": true
+    },
+    {
+      "key": "password_confirmation",
+      "want": true
+    },
+    {
+      "key": "passwd",
+      "want": true
+    },
+    {
+      "key": "Passwd",
+      "want": true
+    },
+    {
+      "key": "secret",
+      "want": true
+    },
+    {
+      "key": "client_secret",
+      "want": true
+    },
+    {
+      "key": "clientSecret",
+      "want": true
+    },
+    {
+      "key": "token",
+      "want": true
+    },
+    {
+      "key": "auth_token",
+      "want": true
+    },
+    {
+      "key": "authToken",
+      "want": true
+    },
+    {
+      "key": "csrfmiddlewaretoken",
+      "want": true
+    },
+    {
+      "key": "X-Csrf-Token",
+      "want": true
+    },
+    {
+      "key": "api_key",
+      "want": true
+    },
+    {
+      "key": "apiKey",
+      "want": true
+    },
+    {
+      "key": "API-KEY",
+      "want": true
+    },
+    {
+      "key": "X-Api-Key",
+      "want": true
+    },
+    {
+      "key": "x_api_key",
+      "want": true
+    },
+    {
+      "key": "authorization",
+      "want": true
+    },
+    {
+      "key": "Authorization",
+      "want": true
+    },
+    {
+      "key": "Proxy-Authorization",
+      "want": true
+    },
+    {
+      "key": "cookie",
+      "want": true
+    },
+    {
+      "key": "Cookie",
+      "want": true
+    },
+    {
+      "key": "Set-Cookie",
+      "want": true
+    },
+    {
+      "key": "credential",
+      "want": true
+    },
+    {
+      "key": "aws_credentials",
+      "want": true
+    },
+    {
+      "key": "credit_card",
+      "want": true
+    },
+    {
+      "key": "creditCard",
+      "want": true
+    },
+    {
+      "key": "card_number",
+      "want": true
+    },
+    {
+      "key": "cardNumber",
+      "want": true
+    },
+    {
+      "key": "security_code",
+      "want": true
+    },
+    {
+      "key": "private_key",
+      "want": true
+    },
+    {
+      "key": "privateKey",
+      "want": true
+    },
+    {
+      "key": "access_key",
+      "want": true
+    },
+    {
+      "key": "session_id",
+      "want": true
+    },
+    {
+      "key": "sessionId",
+      "want": true
+    },
+    {
+      "key": "ssn",
+      "want": true
+    },
+    {
+      "key": "SSN",
+      "want": true
+    },
+    {
+      "key": "user_ssn",
+      "want": true
+    },
+    {
+      "key": "cvv",
+      "want": true
+    },
+    {
+      "key": "cardCvv",
+      "want": true
+    },
+    {
+      "key": "cvc",
+      "want": true
+    },
+    {
+      "key": "otp",
+      "want": true
+    },
+    {
+      "key": "otp_code",
+      "want": true
+    },
+    {
+      "key": "pin",
+      "want": true
+    },
+    {
+      "key": "PIN",
+      "want": true
+    },
+    {
+      "key": "cardPin",
+      "want": true
+    },
+    {
+      "key": "card_pin",
+      "want": true
+    },
+    {
+      "key": "shipping",
+      "want": false
+    },
+    {
+      "key": "spinner",
+      "want": false
+    },
+    {
+      "key": "pinned",
+      "want": false
+    },
+    {
+      "key": "opinion",
+      "want": false
+    },
+    {
+      "key": "pwd",
+      "want": true
+    },
+    {
+      "key": "userPwd",
+      "want": true
+    },
+    {
+      "key": "email",
+      "want": false
+    },
+    {
+      "key": "name",
+      "want": false
+    },
+    {
+      "key": "username",
+      "want": false
+    },
+    {
+      "key": "id",
+      "want": false
+    },
+    {
+      "key": "description",
+      "want": false
+    },
+    {
+      "key": "tokens_used",
+      "want": true
+    },
+    {
+      "key": "secretary",
+      "want": true
+    },
+    {
+      "key": "keynote",
+      "want": false
+    },
+    {
+      "key": "monkey",
+      "want": false
+    },
+    {
+      "key": "apiary",
+      "want": false
+    },
+    {
+      "key": "pass",
+      "want": false
+    },
+    {
+      "key": "passport",
+      "want": false
+    },
+    {
+      "key": "user-agent",
+      "want": false
+    },
+    {
+      "key": "accept",
+      "want": false
+    },
+    {
+      "key": "x-forwarded-for",
+      "want": false
+    },
+    {
+      "key": "content_type",
+      "want": false
+    },
+    {
+      "key": "PINCode",
+      "want": false
+    },
+    {
+      "key": "pin2",
+      "want": false
+    },
+    {
+      "key": "otpX",
+      "want": true
+    },
+    {
+      "key": "my.pin",
+      "want": true
+    },
+    {
+      "key": "a/pin",
+      "want": true
+    },
+    {
+      "key": "ID2PIN",
+      "want": true
+    },
+    {
+      "key": "pinX2",
+      "want": true
+    }
+  ],
+  "text": [
+    {
+      "input": "short",
+      "max": 8192,
+      "want": "short"
+    },
+    {
+      "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "max": 8192,
+      "want": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "max": 8192,
+      "want": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...[truncated]"
+    },
+    {
+      "input": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+      "max": 8192,
+      "want": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé...[truncated]"
+    },
+    {
+      "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxééyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+      "max": 8192,
+      "want": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxé...[truncated]"
+    },
+    {
+      "input": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+      "max": 1024,
+      "want": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé...[truncated]"
+    },
+    {
+      "input": "abcdef",
+      "max": 5,
+      "want": "...[truncated]"
+    }
+  ]
+}
