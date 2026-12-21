@@ -1,6 +1,7 @@
 package salopulse
 
 import (
+	"path"
 	"reflect"
 	"runtime"
 	"runtime/debug"
@@ -100,12 +101,28 @@ func (fc *frameClassifier) capture() []StackFrame {
 	return out
 }
 
+// sdkDir is the directory the SDK's own source files were compiled from, in
+// the same form (absolute or -trimpath) the runtime reports for its frames.
+var sdkDir = func() string {
+	_, file, _, ok := runtime.Caller(0)
+	if !ok {
+		return ""
+	}
+	return path.Dir(file)
+}()
+
 func isSDKFrame(function, file string) bool {
-	if !strings.HasPrefix(function, sdkPackage+".") {
+	// The SDK's own tests call the capture functions directly.
+	if strings.HasSuffix(file, "_test.go") {
 		return false
 	}
-	// The SDK's own tests call the capture functions directly.
-	return !strings.HasSuffix(file, "_test.go")
+	if strings.HasPrefix(function, sdkPackage+".") {
+		return true
+	}
+	// When the compiler inlines an SDK function into the application, the
+	// closures inside it are named after the application's function
+	// ("main.main.Middleware.func1.1"). Their code still lives here.
+	return sdkDir != "" && path.Dir(file) == sdkDir
 }
 
 func (fc *frameClassifier) inApp(function, file string) bool {
