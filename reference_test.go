@@ -51,6 +51,16 @@ func TestObfuscateSQLMatchesRubyReference(t *testing.T) {
 	}
 }
 
+func TestSensitiveKeyMatchesRubyReference(t *testing.T) {
+	ref := loadRubyReference(t)
+	var f *keyFilter
+	for _, c := range ref.Keys {
+		if got := f.sensitive(c.Key); got != c.Want {
+			t.Errorf("sensitive(%q) = %v, want %v", c.Key, got, c.Want)
+		}
+	}
+}
+
 func TestCleanTextMatchesRubyReference(t *testing.T) {
 	ref := loadRubyReference(t)
 	for _, c := range ref.Text {

@@ -1,70 +1,188 @@
 package salopulse
 
 import (
+	"reflect"
 	"runtime"
+	"runtime/debug"
+	"strconv"
 	"strings"
+	"sync"
 )
 
-const maxFrames = 50
+const (
+	maxFrames = 50
+	// Read more than is kept: the SDK's own frames are dropped first.
+	maxCallers = 128
+)
 
+// StackFrame is one line of a stack trace. The JSON keys are the ones the
+// Salopulse API and dashboard read (the same names the Ruby SDK sends).
 type StackFrame struct {
-	Filename    string `json:"filename"`
-	Lineno      int    `json:"lineno"`
-	Function    string `json:"function"`
+	Filename    string `json:"file"`
+	Lineno      int    `json:"line"`
+	Function    string `json:"method"`
 	AbsPath     string `json:"abs_path"`
-	ContextLine any    `json:"context_line"`
+	ContextLine any    `json:"context_line,omitempty"`
 	InApp       bool   `json:"in_app"`
+	// Package is the module a dependency frame comes from
+	// ("github.com/lib/pq@v1.10.9"); empty for application and standard
+	// library frames.
+	Package string `json:"package,omitempty"`
 }
 
-var frameMarkers = []string{"/go/pkg/mod/", "/usr/local/go/", "runtime/"}
+var sdkPackage = reflect.TypeOf(Client{}).PkgPath()
 
-func captureStackFrames(skip int, appRoot string) []StackFrame {
-	pcs := make([]uintptr, maxFrames)
-	n := runtime.Callers(skip, pcs)
+var (
+	mainModuleOnce sync.Once
+	mainModulePath string
+)
+
+// mainModule returns the module path of the running program, when the binary
+// carries build information.
+func mainModule() string {
+	mainModuleOnce.Do(func() {
+		if info, ok := debug.ReadBuildInfo(); ok {
+			mainModulePath = info.Main.Path
+		}
+	})
+	return mainModulePath
+}
+
+// frameClassifier decides which frames belong to the application.
+type frameClassifier struct {
+	appRoot    string
+	mainModule string
+	goroot     string
+}
+
+func newFrameClassifier(appRoot string) *frameClassifier {
+	return &frameClassifier{
+		appRoot:    strings.TrimRight(appRoot, "/"),
+		mainModule: mainModule(),
+		goroot:     strings.TrimRight(runtime.GOROOT(), "/"),
+	}
+}
+
+// capture returns the stack of the calling goroutine, newest frame first,
+// without the SDK's own frames and without the runtime's panic machinery, so
+// the first frame is the line of application code that failed.
+func (fc *frameClassifier) capture() []StackFrame {
+	pcs := make([]uintptr, maxCallers)
+	n := runtime.Callers(2, pcs)
 	if n == 0 {
 		return nil
 	}
 	frames := runtime.CallersFrames(pcs[:n])
-	out := make([]StackFrame, 0, n)
+	out := make([]StackFrame, 0, maxFrames)
+	leading := true
 	for {
 		fr, more := frames.Next()
-		if fr.File != "" {
+		switch {
+		case fr.File == "":
+		case isSDKFrame(fr.Function, fr.File):
+		case leading && strings.HasPrefix(fr.Function, "runtime."):
+			// runtime.gopanic, runtime.panicmem, runtime.sigpanic ...
+		default:
+			leading = false
 			out = append(out, StackFrame{
-				Filename:    relativeFile(fr.File, appRoot),
-				Lineno:      fr.Line,
-				Function:    shortFunc(fr.Function),
-				AbsPath:     fr.File,
-				ContextLine: nil,
-				InApp:       inApp(fr.File, appRoot),
+				Filename: fc.relativeFile(fr.File),
+				Lineno:   fr.Line,
+				Function: shortFunc(fr.Function),
+				AbsPath:  fr.File,
+				InApp:    fc.inApp(fr.Function, fr.File),
+				Package:  modulePackage(fr.File),
 			})
 		}
-		if !more {
+		if !more || len(out) >= maxFrames {
 			break
 		}
 	}
 	return out
 }
 
-func inApp(file, appRoot string) bool {
-	for _, m := range frameMarkers {
-		if strings.Contains(file, m) {
-			return false
-		}
+func isSDKFrame(function, file string) bool {
+	if !strings.HasPrefix(function, sdkPackage+".") {
+		return false
 	}
-	if appRoot == "" {
-		return true
-	}
-	return strings.HasPrefix(file, appRoot)
+	// The SDK's own tests call the capture functions directly.
+	return !strings.HasSuffix(file, "_test.go")
 }
 
-func relativeFile(file, appRoot string) string {
-	if appRoot == "" {
+func (fc *frameClassifier) inApp(function, file string) bool {
+	if modulePackage(file) != "" {
+		return false
+	}
+	if fc.goroot != "" && strings.HasPrefix(file, fc.goroot+"/") {
+		return false
+	}
+	if fc.appRoot != "" {
+		return insideRoot(file, fc.appRoot)
+	}
+
+	pkg := funcPackage(function)
+	if fc.mainModule != "" {
+		return pkg == "main" || pkg == fc.mainModule || strings.HasPrefix(pkg, fc.mainModule+"/")
+	}
+	// No build information (for example "go run file.go"). With -trimpath
+	// the standard library shows up as "net/http/server.go"; its import
+	// paths never contain a dot in the first element.
+	if !strings.HasPrefix(file, "/") && pkg != "main" && !strings.Contains(firstPathElement(pkg), ".") {
+		return false
+	}
+	return true
+}
+
+// insideRoot reports whether file lies under root; "/app" must not claim
+// "/app-old/x.go".
+func insideRoot(file, root string) bool {
+	return file == root || strings.HasPrefix(file, root+"/")
+}
+
+func (fc *frameClassifier) relativeFile(file string) string {
+	if fc.appRoot == "" || !insideRoot(file, fc.appRoot) {
 		return file
 	}
-	if strings.HasPrefix(file, appRoot) {
-		return strings.TrimPrefix(strings.TrimPrefix(file, appRoot), "/")
+	return strings.TrimPrefix(strings.TrimPrefix(file, fc.appRoot), "/")
+}
+
+// modulePackage extracts "module@version" from the path of a dependency's
+// source file, with or without -trimpath:
+//
+//	/home/u/go/pkg/mod/github.com/lib/pq@v1.10.9/conn.go
+//	github.com/lib/pq@v1.10.9/conn.go
+func modulePackage(file string) string {
+	if i := strings.Index(file, "/pkg/mod/"); i >= 0 {
+		file = file[i+len("/pkg/mod/"):]
+	} else if strings.HasPrefix(file, "/") {
+		return ""
 	}
-	return file
+	at := strings.Index(file, "@v")
+	if at < 0 {
+		return ""
+	}
+	end := strings.IndexByte(file[at:], '/')
+	if end < 0 {
+		return ""
+	}
+	return file[:at+end]
+}
+
+// funcPackage returns the import path a function belongs to:
+// "net/http.(*ServeMux).ServeHTTP" -> "net/http".
+func funcPackage(function string) string {
+	slash := strings.LastIndex(function, "/")
+	dot := strings.Index(function[slash+1:], ".")
+	if dot < 0 {
+		return function
+	}
+	return function[:slash+1+dot]
+}
+
+func firstPathElement(pkg string) string {
+	if i := strings.Index(pkg, "/"); i >= 0 {
+		return pkg[:i]
+	}
+	return pkg
 }
 
 func shortFunc(fn string) string {
@@ -74,6 +192,10 @@ func shortFunc(fn string) string {
 	return fn
 }
 
+// stackTrace renders the frames the way a Ruby backtrace reads
+// ("file:line:in 'method'"), newest first. The API groups errors by the first
+// line of this text with its line number removed, and it recognizes the
+// number only in this shape.
 func stackTrace(frames []StackFrame) string {
 	var b strings.Builder
 	for i, f := range frames {
@@ -82,31 +204,10 @@ func stackTrace(frames []StackFrame) string {
 		}
 		b.WriteString(f.AbsPath)
 		b.WriteByte(':')
-		b.WriteString(itoa(f.Lineno))
-		b.WriteString(" in ")
+		b.WriteString(strconv.Itoa(f.Lineno))
+		b.WriteString(":in '")
 		b.WriteString(f.Function)
+		b.WriteByte('\'')
 	}
 	return b.String()
-}
-
-func itoa(n int) string {
-	if n == 0 {
-		return "0"
-	}
-	neg := n < 0
-	if neg {
-		n = -n
-	}
-	var buf [20]byte
-	i := len(buf)
-	for n > 0 {
-		i--
-		buf[i] = byte('0' + n%10)
-		n /= 10
-	}
-	if neg {
-		i--
-		buf[i] = '-'
-	}
-	return string(buf[i:])
 }
