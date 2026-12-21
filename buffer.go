@@ -32,7 +32,7 @@ func (b *Buffer) Push(e *Event) bool {
 func (b *Buffer) Drain(max int) []*Event {
 	b.mu.Lock()
 	defer b.mu.Unlock()
-	if len(b.events) == 0 {
+	if len(b.events) == 0 || max <= 0 {
 		return nil
 	}
 	if max > len(b.events) {
@@ -40,7 +40,13 @@ func (b *Buffer) Drain(max int) []*Event {
 	}
 	out := make([]*Event, max)
 	copy(out, b.events[:max])
-	b.events = b.events[max:]
+	rest := b.events[max:]
+	if len(rest) == 0 {
+		// Let the backing array go instead of growing it forever.
+		b.events = nil
+	} else {
+		b.events = rest
+	}
 	return out
 }
 
@@ -58,4 +64,14 @@ func (b *Buffer) DroppedCount() int {
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	return b.dropped
+}
+
+// TakeDropped returns how many events were dropped since the last call and
+// starts counting again, so each loss is reported exactly once.
+func (b *Buffer) TakeDropped() int {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	n := b.dropped
+	b.dropped = 0
+	return n
 }
