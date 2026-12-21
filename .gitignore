@@ -1,0 +1,15 @@
+# build and test output
+*.test
+*.out
+*.prof
+/bin/
+/dist/
+coverage.*
+
+# local environment
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
